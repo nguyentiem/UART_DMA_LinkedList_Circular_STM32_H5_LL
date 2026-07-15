@@ -56,6 +56,8 @@ extern "C" {
 
 /* Exported constants --------------------------------------------------------*/
 /* USER CODE BEGIN EC */
+#define UART3_RX_DMA_BUFFER_SIZE 256U
+extern volatile uint8_t uart3_rx_dma_buffer[UART3_RX_DMA_BUFFER_SIZE];
 
 /* USER CODE END EC */
 
@@ -68,6 +70,14 @@ extern "C" {
 void Error_Handler(void);
 
 /* USER CODE BEGIN EFP */
+void UART3_DMA_StartRx(void);
+uint16_t UART3_DMA_RxWritePos(void);
+uint16_t UART3_DMA_RxAvailable(void);
+uint32_t UART3_DMA_ReadByte(uint8_t *byte);
+uint32_t UART3_DMA_ReadByteWithIndex(uint8_t *byte, uint16_t *index);
+void UART3_DMA_PollRxLog(void);
+uint32_t UART3_DMA_TxIsBusy(void);
+uint32_t UART3_DMA_Transmit(const uint8_t *data, uint16_t length);
 
 /* USER CODE END EFP */
 

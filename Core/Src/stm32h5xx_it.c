@@ -217,6 +217,21 @@ void GPDMA1_Channel3_IRQHandler(void)
 void GPDMA1_Channel4_IRQHandler(void)
 {
   /* USER CODE BEGIN GPDMA1_Channel4_IRQn 0 */
+  if (LL_DMA_IsActiveFlag_TC(GPDMA1, LL_DMA_CHANNEL_4) != 0U)
+  {
+    LL_DMA_ClearFlag_TC(GPDMA1, LL_DMA_CHANNEL_4);
+    LL_USART_DisableDMAReq_TX(USART3);
+  }
+  if (LL_DMA_IsActiveFlag_DTE(GPDMA1, LL_DMA_CHANNEL_4) != 0U)
+  {
+    LL_DMA_ClearFlag_DTE(GPDMA1, LL_DMA_CHANNEL_4);
+    LL_USART_DisableDMAReq_TX(USART3);
+  }
+  if (LL_DMA_IsActiveFlag_ULE(GPDMA1, LL_DMA_CHANNEL_4) != 0U)
+  {
+    LL_DMA_ClearFlag_ULE(GPDMA1, LL_DMA_CHANNEL_4);
+    LL_USART_DisableDMAReq_TX(USART3);
+  }
 
   /* USER CODE END GPDMA1_Channel4_IRQn 0 */
   /* USER CODE BEGIN GPDMA1_Channel4_IRQn 1 */
